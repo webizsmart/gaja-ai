@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>가자AI (GAJA.AI) - 쉬운 AI 서비스 포털</title>
+  <meta name="description" content="초보자도 쉽고 빠르게 사용하는 AI 서비스 링크 포털. ChatGPT, Claude, Suno 등 카테고리별 유용한 AI 사이트 모음 및 실용적인 프롬프트 복사 제공.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme"> <!-- 기본 테마는 눈이 편한 다크 모드로 설정 -->
+  
+  <div class="app-container">
+    
+    <!-- 헤더 영역 -->
+    <header>
+      <div class="header-top">
+        <div class="logo-area">
+          <div class="logo-icon">가</div>
+          <div>
+            <h1 class="logo-title">가자AI (GAJA AI)</h1>
+          </div>
+        </div>
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="테마 전환" title="다크/라이트 모드 전환">
+          🌙
+        </button>
+      </div>
+
+      <!-- 실시간 검색 및 안내 패널 -->
+      <div class="search-panel">
+        <h2 class="search-title">🔍 나에게 딱 맞는 AI 서비스 찾기</h2>
+        <p class="search-desc">궁금한 서비스 이름, 기능, 혹은 태그(예: '초보자 추천', '글쓰기', '무료')를 검색해보세요.</p>
+        
+        <div class="search-box-wrapper">
+          <!-- 돋보기 아이콘 -->
+          <svg class="search-icon-inside" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="search-input" class="search-input" placeholder="예: 뤼튼, 음악 작곡, 한국어 지원, 번역기...">
+          <button id="search-clear-btn" style="position: absolute; right: 8.5rem; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-muted); display: none;">×</button>
+          <button id="search-btn" class="search-btn">검색</button>
+        </div>
+
+        <div class="quick-tags">
+          <span class="quick-tags-title">자주 찾는 필터:</span>
+          <button class="quick-tag-btn" data-tag="초보자 추천">👍 초보자 추천</button>
+          <button class="quick-tag-btn" data-tag="한국어 지원">🇰🇷 한국어 지원</button>
+          <button class="quick-tag-btn" data-tag="무료">🎁 완전 무료</button>
+          <button class="quick-tag-btn" data-tag="일부 무료">💡 일부 무료</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 초보자를 위한 프롬프트 복사 도구 (Prompt Helper) -->
+    <section class="prompt-helper-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">💡 초보자 전용 프롬프트 복사기</h2>
+          <p class="section-desc">클릭하면 실무에 유용한 한글 프롬프트가 즉시 클립보드에 복사됩니다. 원하는 AI 채팅창에 바로 붙여넣어(Ctrl+V)보세요.</p>
+        </div>
+      </div>
+      
+      <!-- 프롬프트 세부 분류 탭 -->
+      <div class="prompt-tabs" id="prompt-tabs">
+        <!-- 자바스크립트가 동적으로 버튼들을 채웁니다. -->
+      </div>
+
+      <div class="prompt-grid" id="prompt-grid">
+        <!-- data.js 데이터를 바탕으로 자바스크립트가 카드를 동적으로 렌더링합니다. -->
+      </div>
+
+      <!-- 프롬프트 더보기 버튼 -->
+      <div class="prompt-more-container" id="prompt-more-container">
+        <button id="prompt-more-btn" class="visit-btn" style="display: inline-flex; width: auto; padding: 0.75rem 2.5rem; justify-content: center; align-items: center; gap: 0.5rem; border-radius: 99px; margin-top: 1.5rem;">
+          더 많은 프롬프트 보기 (+12개)
+        </button>
+      </div>
+    </section>
+
+    <!-- 메인 레이아웃 (사이드바 카테고리 + 서비스 목록 그리드) -->
+    <div class="main-content-layout">
+      
+      <!-- 카테고리 사이드바 -->
+      <aside class="category-sidebar">
+        <h3 class="sidebar-title">📁 AI 서비스 카테고리</h3>
+        <ul class="category-list" id="category-list">
+          <!-- data.js의 카테고리 리스트 동적 렌더링 -->
+        </ul>
+      </aside>
+
+      <!-- 실제 서비스 리스트 그리드 -->
+      <main class="link-grid-area">
+        <div class="grid-header">
+          <h2 class="current-category-name" id="current-category-title">전체 AI 서비스</h2>
+          <span class="service-count-text" id="service-count">총 0개 등록됨</span>
+        </div>
+
+        <div class="services-grid" id="services-grid">
+          <!-- 서비스 카드 동적 렌더링 -->
+        </div>
+      </main>
+
+    </div>
+
+    <!-- 푸터 -->
+    <footer>
+      <p>가자AI (GAJA AI) © 2026. 초보자를 위한 AI 서비스 디렉토리.</p>
+      <p style="opacity: 0.7;">이 포털은 초보자들이 복잡한 설치 없이 브라우저에서 바로 유용한 전세계 AI 서비스들을 이용해 볼 수 있도록 돕습니다.</p>
+    </footer>
+
+  </div>
+
+  <!-- 복사 완료 안내 토스트 메시지 -->
+  <div id="toast" class="toast-msg">
+    <span>📋 프롬프트가 복사되었습니다! 원하는 AI 창에 붙여넣으세요.</span>
+  </div>
+
+  <!-- 데이터 파일 로드 후 메인 앱 스크립트 실행 -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
